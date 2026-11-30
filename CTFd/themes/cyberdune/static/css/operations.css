@@ -43,7 +43,7 @@
 .cd-standing-me { box-shadow: inset 3px 0 var(--cd-red); }
 .cd-standing-me td a { color: #ff8792; }
 .cd-data-changed { animation: cd-data-change .7s ease-out; }
-.cd-blood-board { margin-block: 42px 28px; }
+.cd-blood-board { margin-block: 12px 28px; }
 .cd-blood-demo { display: inline-block; margin-top: 8px; padding: 5px 8px; border: 1px solid #76604b; color: #dfbd91; font-size: 10px; letter-spacing: .08em; }
 .cd-blood-board .cd-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
 .cd-blood-board .cd-section-heading h2 { margin: 0; }
@@ -52,6 +52,7 @@
 .cd-blood-scroll { max-width: 100%; overflow: auto; border-block: 1px solid #ffffff35; }
 .cd-blood-table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 12px; }
 .cd-blood-table th, .cd-blood-table td { min-width: 76px; height: 42px; padding: 7px 10px; border-bottom: 1px solid #ffffff1c; text-align: center; white-space: nowrap; }
+.cd-blood-table th:nth-child(1) { min-width: 64px; }
 .cd-blood-table thead th { max-width: 130px; overflow: hidden; text-overflow: ellipsis; color: #c7c7c9; font-size: 11px; }
 .cd-blood-table thead th:first-child, .cd-blood-table tbody th { position: sticky; left: 0; z-index: 1; min-width: 150px; max-width: 220px; overflow: hidden; background: #0d0d0f; text-align: left; text-overflow: ellipsis; }
 .cd-blood-table tbody th a, .cd-blood-table thead a { color: inherit; text-decoration: none; }
