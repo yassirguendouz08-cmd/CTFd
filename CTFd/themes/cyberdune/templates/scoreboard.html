@@ -20,7 +20,7 @@
     </div>
     <div class="cd-empty" x-show="!standings.length"><h2>{{ cd_copy("The first flag is still up for grabs.") }}</h2><p>{{ cd_copy("Land a correct flag to start the standings. Your name could be the first on the board.") }}</p><a class="btn btn-primary" href="{{ url_for('challenges.listing') }}">{{ cd_copy("Go find that flag ↗") }}</a></div>
     <section class="cd-blood-board" x-data="CyberduneBloodBoard()" aria-labelledby="cd-blood-title">
-      <div class="cd-section-heading"><div><p class="cd-eyebrow">{{ cd_copy("Challenge solve order") }}</p><h2 id="cd-blood-title">{{ cd_copy("First bloods") }}</h2><span class="cd-blood-demo" x-show="demo" x-cloak>SAMPLE DATA · PREVIEW ONLY</span></div>
+      <div class="cd-section-heading"><div><p class="cd-eyebrow">{{ cd_copy("Challenge solve order") }}</p><h2 id="cd-blood-title">{{ cd_copy("First bloods") }}</h2></div>
         <div class="cd-blood-legend" aria-label="Solve order legend"><span class="cd-blood-1">1 {{ cd_copy("First") }}</span><span class="cd-blood-2">2 {{ cd_copy("Second") }}</span><span class="cd-blood-3">3 {{ cd_copy("Third") }}</span></div>
       </div>
       <p x-show="loading" role="status">{{ cd_copy("Loading solve order…") }}</p>

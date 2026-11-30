@@ -12,7 +12,7 @@
   {{ Plugins.styles }}
   {{ Configs.theme_header }}
   <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='cyberdune', path='css/cyberdune.css') }}?v=14">
-  <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='cyberdune', path='css/operations.css') }}?v=16">
+  <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='cyberdune', path='css/operations.css') }}?v=15">
   <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='cyberdune', path='css/club.css') }}?v=1">
   <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='core-theme', path='assets/cyber-odyssey-system.css') }}?v=20261103-11">
   <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='core-theme', path='assets/footer-adjustments.css') }}?v=20261130-2">
@@ -52,7 +52,7 @@
   {% include 'components/snackbar.html' %}
   {% include 'components/compact_footer.html' %}
   {% include 'components/notifications.html' %}
-  <script src="{{ url_for('views.themes_beta', theme='cyberdune', path='js/cyberdune.js') }}?v=18"></script>
+  <script src="{{ url_for('views.themes_beta', theme='cyberdune', path='js/cyberdune.js') }}?v=17"></script>
   <script src="{{ url_for('views.themes_beta', theme='cyberdune', path='js/operations.js') }}?v=14"></script>
   {% block scripts %}{{ Assets.js("assets/js/page.js", theme="core") }}{% endblock %}
   {{ Plugins.scripts }}
