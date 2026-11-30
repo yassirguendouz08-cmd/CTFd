@@ -52,7 +52,7 @@
           while (next < this.challenges.length) {
             const challenge = this.challenges[next++];
             const response = await fetch(`/api/v1/challenges/${challenge.id}/solves`).then(result => result.json());
-            if (response.success) this.firstSolves[challenge.id] = response.data;
+            if (response.success) this.firstSolves[challenge.id] = response.data.slice(0, 3);
           }
         });
         await Promise.all(workers);
@@ -64,8 +64,7 @@
     },
     place(challengeId, accountId) {
       if (this.demo) return (this.firstSolves[challengeId] || []).find(solve => solve.account_id === accountId)?.place || 0;
-      const index = (this.firstSolves[challengeId] || []).findIndex(solve => solve.account_id === accountId);
-      return index < 0 ? 0 : index + 1;
+      return (this.firstSolves[challengeId] || []).findIndex(solve => solve.account_id === accountId) + 1;
     }, demo: false
   });
 
