@@ -28,6 +28,36 @@
     return 'fas fa-flag';
   };
   window.Cyberdune = { matches, categoryIcon };
+  window.CyberduneBloodBoard = () => ({
+    challenges: [], standings: [], firstSolves: {}, loading: true, error: false,
+    async init() {
+      try {
+        const [challengeResponse, standingsResponse] = await Promise.all([
+          fetch('/api/v1/challenges').then(response => response.json()),
+          fetch('/api/v1/scoreboard').then(response => response.json())
+        ]);
+        if (!challengeResponse.success || !standingsResponse.success) throw new Error();
+        this.challenges = challengeResponse.data;
+        this.standings = standingsResponse.data;
+        let next = 0;
+        const workers = Array.from({ length: Math.min(6, this.challenges.length) }, async () => {
+          while (next < this.challenges.length) {
+            const challenge = this.challenges[next++];
+            const response = await fetch(`/api/v1/challenges/${challenge.id}/solves`).then(result => result.json());
+            if (response.success) this.firstSolves[challenge.id] = response.data.slice(0, 3);
+          }
+        });
+        await Promise.all(workers);
+      } catch {
+        this.error = true;
+      } finally {
+        this.loading = false;
+      }
+    },
+    place(challengeId, accountId) {
+      return (this.firstSolves[challengeId] || []).findIndex(solve => solve.account_id === accountId) + 1;
+    }
+  });
 
   document.addEventListener('DOMContentLoaded', () => {
     const root = window.init || {};
