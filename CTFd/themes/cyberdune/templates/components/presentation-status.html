@@ -1,1 +1,1 @@
-<span class="cd-status" {% if cd_presentation.mode == 'event' %}data-event-status{% endif %}>{{ cd_copy(cd_presentation.status) }}</span>
+{% if cd_presentation.mode == 'event' %}<span class="cd-status" data-event-status>{{ cd_copy(cd_presentation.status) }}</span>{% endif %}
