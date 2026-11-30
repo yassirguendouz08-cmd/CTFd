@@ -32,6 +32,14 @@
     challenges: [], standings: [], firstSolves: {}, loading: true, error: false,
     async init() {
       try {
+        if (new URLSearchParams(location.search).get('blood-preview') === '1') {
+          this.challenges = ['Check In', 'Tbarmajit', 'Mission Distinguishable', 'Mission Injectable', 'Treasure Map', 'Client Nightmare', 'Deepwash', 'Cold Start', 'Ringgate', 'Glassworm'].map((name, index) => ({ id: index + 1, name, category: ['Misc', 'Crypto', 'Pwn', 'Web', 'Reverse', 'Forensics'][index % 6] }));
+          this.standings = ['CYBERDUNE CLUB', 'Novichok', 'VOID_Walkers', '4h71bubu', 'Sn1ff3r', 'P4ck0ffs'].map((name, index) => ({ account_id: index + 1, name, account_url: '#', score: 1296 - index * 87 }));
+          const placements = [[1, 2, 1, 1, 1, 0, 2, 0, 0, 3], [1, 1, 0, 1, 0, 0, 0, 3, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 2, 1, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 2, 0], [0, 0, 2, 0, 0, 0, 0, 0, 0, 1]];
+          this.firstSolves = Object.fromEntries(this.challenges.map((challenge, column) => [challenge.id, placements.map((row, account) => row[column] ? { account_id: account + 1, place: row[column] } : null).filter(Boolean).sort((a, b) => a.place - b.place)]));
+          this.demo = true;
+          return;
+        }
         const [challengeResponse, standingsResponse] = await Promise.all([
           fetch('/api/v1/challenges').then(response => response.json()),
           fetch('/api/v1/scoreboard').then(response => response.json())
@@ -55,8 +63,9 @@
       }
     },
     place(challengeId, accountId) {
+      if (this.demo) return (this.firstSolves[challengeId] || []).find(solve => solve.account_id === accountId)?.place || 0;
       return (this.firstSolves[challengeId] || []).findIndex(solve => solve.account_id === accountId) + 1;
-    }
+    }, demo: false
   });
 
   document.addEventListener('DOMContentLoaded', () => {
