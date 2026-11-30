@@ -15,6 +15,7 @@
     <p x-show="standings.length && !standings.filter(i => (!activeBracket || i.bracket_id == activeBracket) && i.name.toLowerCase().includes(rankingQuery.trim().toLowerCase())).length" x-cloak>{{ cd_copy("No matching standings.") }}</p>
     <div class="cd-empty" x-show="!standings.length"><h2>{{ cd_copy("The first flag is still up for grabs.") }}</h2><p>{{ cd_copy("Land a correct flag to start the standings. Your name could be the first on the board.") }}</p><a class="btn btn-primary" href="{{ url_for('challenges.listing') }}">{{ cd_copy("Go find that flag ↗") }}</a></div>
     <section class="cd-blood-board" x-data="CyberduneBloodBoard()" aria-label="Scoreboard with challenge solve order">
+      {% if is_admin() %}<p class="cd-blood-preview-toggle"><a href="{{ url_for('scoreboard.listing') }}{{ '?blood-preview=1' if request.args.get('blood-preview') != '1' else '' }}">{{ 'Return to live standings' if request.args.get('blood-preview') == '1' else 'Preview with sample data' }}</a></p>{% endif %}
       <div class="cd-blood-demo" x-show="demo" x-cloak>SAMPLE DATA · PREVIEW ONLY</div>
       <div class="cd-blood-legend" aria-label="Solve order legend"><span class="cd-blood-1">1 {{ cd_copy("First") }}</span><span class="cd-blood-2">2 {{ cd_copy("Second") }}</span><span class="cd-blood-3">3 {{ cd_copy("Third") }}</span></div>
       <p x-show="loading" role="status">{{ cd_copy("Loading solve order…") }}</p>
