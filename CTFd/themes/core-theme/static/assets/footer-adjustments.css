@@ -115,6 +115,11 @@ body.cd-app .cd-footer-inner {
 .cd-footer-flags { gap: 5px; font-size: 17px; line-height: 1; }
 .cd-footer-credit { color: #aaa; font: 400 11px/1.4 var(--odyssey-body, Inter, sans-serif); white-space: nowrap; }
 .cd-footer-credit-name { color: #e7e7e7; font-weight: 600; }
+.cd-footer a.cd-footer-credit-name:is(:hover, :focus-visible) {
+  color: #ff5968;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
 .cd-footer-contacts a,
 .cd-footer-links a {
   color: #aaa;
